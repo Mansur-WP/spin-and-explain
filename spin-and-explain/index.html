@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Spin, discover a topic, and explain it in your own words.">
+  <title>SPIN & EXPLAIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="#" class="brand">SPIN<span>&</span>EXPLAIN<span class="brand-dot">.</span></a>
+    <div class="nav-tag">THINK. SPIN. EXPLAIN.</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">YOUR KNOWLEDGE. YOUR VOICE.</p>
+      <h1>Spin a topic.<br><span>Explain your world.</span></h1>
+      <p class="hero-description">
+        No searching for answers. No prepared speeches.
+        Just pick a topic, think on your feet, and explain what you know.
+      </p>
+    </section>
+
+    <section class="challenge-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / CHOOSE YOUR PLAYGROUND</p>
+          <h2>Pick a category</h2>
+        </div>
+        <span class="small-note">OR EXPLORE EVERYTHING</span>
+      </div>
+
+      <div class="category-wrap">
+        <select id="categorySelect" aria-label="Choose a topic category">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="section-heading reel-heading">
+        <div>
+          <p class="eyebrow">02 / THE MOMENT OF TRUTH</p>
+          <h2>Ready to spin?</h2>
+        </div>
+        <span class="spin-counter" id="spinCounter">SPIN #00</span>
+      </div>
+
+      <div class="reel-shell">
+        <div class="reel-marker reel-marker-top"></div>
+        <div class="reel-viewport" id="reelViewport">
+          <div class="reel-track" id="reelTrack">
+            <div class="reel-item">Your next topic is waiting...</div>
+          </div>
+        </div>
+        <div class="reel-marker reel-marker-bottom"></div>
+        <div class="reel-side-label">TOPIC SELECTOR</div>
+      </div>
+
+      <button class="spin-button" id="spinButton" type="button">
+        <span class="spin-icon">↻</span>
+        <span id="spinButtonText">SPIN FOR A TOPIC</span>
+      </button>
+
+      <p class="keyboard-hint">PRESS <kbd>SPACE</kbd> TO SPIN</p>
+    </section>
+
+    <section class="result-panel hidden" id="resultPanel">
+      <p class="eyebrow">YOUR TOPIC HAS LANDED</p>
+      <div class="result-category" id="resultCategory">CATEGORY</div>
+      <h2 id="resultTopic">Your topic appears here</h2>
+      <p class="result-instruction">
+        Take a moment, gather your thoughts, and explain it in your own words.
+      </p>
+
+      <div class="result-actions">
+        <button class="primary-button" id="explainedButton" type="button">
+          ✓ I EXPLAINED IT!
+        </button>
+        <button class="secondary-button" id="anotherButton" type="button">
+          ↻ Try another
+        </button>
+      </div>
+    </section>
+
+    <section class="timer-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / BEAT THE CLOCK</p>
+          <h2>Your explanation timer</h2>
+        </div>
+        <span class="small-note">60 SECOND CHALLENGE</span>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">01:00</div>
+      <div class="timer-track">
+        <div class="timer-progress" id="timerProgress"></div>
+      </div>
+
+      <div class="timer-actions">
+        <button class="primary-button" id="timerStartButton" type="button">START</button>
+        <button class="secondary-button" id="timerResetButton" type="button">RESET</button>
+      </div>
+      <p class="keyboard-hint">PRESS <kbd>ENTER</kbd> TO START OR PAUSE</p>
+    </section>
+
+    <section class="stats-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 / YOUR PROGRESS</p>
+          <h2>Keep showing up.</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number" id="explainedCount">0</span>
+          <span class="stat-label">TOPICS EXPLAINED</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="totalSpins">0</span>
+          <span class="stat-label">TOTAL SPINS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="streakCount">0</span>
+          <span class="stat-label">EXPLANATION STREAK</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">05 / YOUR RECENT CHALLENGES</p>
+          <h2>Topics you've explored</h2>
+        </div>
+        <button class="text-button" id="clearHistoryButton" type="button">CLEAR HISTORY</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="empty-history">Your challenge history will appear here.</p>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow">SIMPLE. BUT POWERFUL.</p>
+      <h2>How it works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span>01</span>
+          <h3>Choose</h3>
+          <p>Select a category or leave it on all categories.</p>
+        </div>
+        <div class="step-card">
+          <span>02</span>
+          <h3>Spin</h3>
+          <p>Let the reel choose a topic for you.</p>
+        </div>
+        <div class="step-card">
+          <span>03</span>
+          <h3>Explain</h3>
+          <p>Share what you know using your own words.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SPIN & EXPLAIN <span>© 2026</span></p>
+    <p>Knowledge grows when you share it.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/topics.js"></script>
+  <script src="js/spinner.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
